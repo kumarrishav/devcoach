@@ -1,0 +1,202 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---- Top nav ---- */
+.app-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-6);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-nav__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.app-nav__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+.app-nav__brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: #0B0E14;
+}
+
+.app-nav__sports {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ---- Right-side dropdown menu (Sessions / Progress) ---- */
+.nav-right {
+  position: relative;
+}
+
+.nav-menu-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.nav-menu-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nav-menu-btn:hover {
+  color: var(--text-primary);
+  background: var(--card);
+}
+
+.nav-menu-btn.is-active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.nav-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 180px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-2);
+  z-index: 60;
+}
+
+.nav-dropdown.is-open {
+  display: block;
+}
+
+.nav-dropdown__item {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.nav-dropdown__item:hover {
+  color: var(--text-primary);
+  background: var(--card);
+}
+
+.nav-dropdown__item.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.sport-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.sport-chip.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.sports-soon {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ---- Page shell ---- */
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-6);
+  overflow-x: hidden;
+}
+
+.page--wide {
+  max-width: 1280px;
+}
+
+/* The round page's mic stage / note log manage their own inner spacing,
+   so the content column needs no horizontal page padding. */
+.page--chat {
+  max-width: 780px;
+  padding: var(--space-6) 0 0;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--nav-height));
+}
+
+@media (max-width: 720px) {
+  .app-nav {
+    padding: 0 var(--space-4);
+  }
+  .sports-soon {
+    display: none;
+  }
+  .page {
+    padding: var(--space-4);
+  }
+  .page--chat {
+    padding-top: var(--space-4);
+  }
+}

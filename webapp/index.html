@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DevCoach — AI Golf Coach</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <nav class="app-nav">
+    <div class="app-nav__left">
+      <a href="#/home" class="app-nav__brand">
+        <span class="app-nav__brand-mark">DC</span>
+        <span>DevCoach</span>
+      </a>
+      <div class="app-nav__sports" id="nav-sports"></div>
+    </div>
+    <div class="nav-right">
+      <button class="nav-menu-btn" id="nav-menu-btn" aria-haspopup="true" aria-expanded="false" title="Sessions & Progress">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="14" y2="17" /></svg>
+      </button>
+      <div class="nav-dropdown" id="nav-dropdown">
+        <a href="#/sessions" class="nav-dropdown__item" data-route="sessions">Sessions</a>
+        <a href="#/progress" class="nav-dropdown__item" data-route="progress">Progress</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="view-root" class="page"></main>
+
+  <script src="js/format.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/components/nav.js"></script>
+  <script src="js/components/statusChip.js"></script>
+  <script src="js/components/toolBadges.js"></script>
+  <script src="js/components/agentTrace.js"></script>
+  <script src="js/views/home.js"></script>
+  <script src="js/views/sessions.js"></script>
+  <script src="js/views/sessionReport.js"></script>
+  <script src="js/views/progress.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
